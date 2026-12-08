@@ -1,209 +1,103 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // JS is on: show the boot loader instead of the prerendered text page while the app loads.
+      // If the app hasn't started after 15s (very old browser / blocked script), reveal the text page.
+      (function (d) {
+        d.documentElement.classList.replace("no-js", "js");
+        setTimeout(function () {
+          if (!window.__APP_BOOTED__) d.documentElement.classList.replace("js", "no-js");
+        }, 15000);
+      })(document);
+    </script>
 
-    <!-- Viewport -->
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-
-    <!-- Primary SEO -->
-    <title>
-      Achmad Ikwanul Mushthofa | Full-Stack Developer
-    </title>
-
+    <!--seo:start-->
+    <title>Achmad Ikwanul Mushthofa — Full-Stack Developer | Portfolio</title>
     <meta
       name="description"
-      content="Achmad Ikwanul Mushthofa is a Full-Stack Developer and Information Systems student specializing in React.js, React Native, TypeScript, Node.js, Express.js, PostgreSQL, Prisma, and REST API development."
+      content="Achmad Ikwanul Mushthofa is a Full-Stack Developer from Jakarta, Indonesia building modern web and mobile apps with React, TypeScript, Node.js, Express, PostgreSQL and Prisma. Explore his interactive 3D portfolio."
     />
+    <link rel="canonical" href="https://www.achmadikwanul.my.id/" />
+    <!--seo:end-->
 
-    <meta
-      name="author"
-      content="Achmad Ikwanul Mushthofa"
-    />
+    <meta name="theme-color" content="#06080d" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
-
-    <!-- Canonical URL -->
-    <link
-      rel="canonical"
-      href="https://www.achmadikwanul.my.id/"
-    />
-
-    <!-- Theme -->
-    <meta
-      name="theme-color"
-      content="#020617"
-    />
-
-    <meta
-      name="color-scheme"
-      content="dark"
-    />
-
-    <!-- Favicon -->
-    <link
-      rel="icon"
-      type="image/png"
-      href="/favicon.png"
-    />
-
-    <!-- ====================================================== -->
-    <!-- PERSON STRUCTURED DATA -->
-    <!-- ====================================================== -->
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "https://www.achmadikwanul.my.id/#person",
-        "name": "Achmad Ikwanul Mushthofa",
-        "url": "https://www.achmadikwanul.my.id/",
-        "image": "https://www.achmadikwanul.my.id/profile.jpg",
-        "jobTitle": "Full-Stack Developer",
-        "description": "Full-Stack Developer and Information Systems student specializing in modern web development, REST APIs, and database-driven applications.",
-        "sameAs": [
-          "https://github.com/Achmad-ikwanul-mushthofa",
-          "https://www.linkedin.com/in/achmadikwanulmushthofa/"
-        ],
-        "knowsAbout": [
-          "Full-Stack Development",
-          "Web Development",
-          "React.js",
-          "React Native",
-          "TypeScript",
-          "JavaScript",
-          "Node.js",
-          "Express.js",
-          "REST API",
-          "PostgreSQL",
-          "MySQL",
-          "Prisma",
-          "Tailwind CSS",
-          "Git",
-          "GitHub"
-        ]
+    <style>
+      /* Critical boot loader (shown until React paints). Matches src/ui/LoadingScreen. */
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 18px;
+        background: radial-gradient(ellipse at 50% 40%, #121826 0%, #06080d 70%);
+        color: #ece4d4;
+        font-family: "Instrument Serif", Georgia, serif;
+        transition: opacity 0.6s ease;
       }
-    </script>
-
-    <!-- ====================================================== -->
-    <!-- WEBSITE STRUCTURED DATA -->
-    <!-- ====================================================== -->
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://www.achmadikwanul.my.id/#website",
-        "url": "https://www.achmadikwanul.my.id/",
-        "name": "Achmad Ikwanul Mushthofa — Portfolio",
-        "description": "Official portfolio website of Achmad Ikwanul Mushthofa, Full-Stack Developer.",
-        "publisher": {
-          "@id": "https://www.achmadikwanul.my.id/#person"
-        },
-        "inLanguage": "en"
+      .js #boot-loader {
+        display: flex;
       }
-    </script>
-
-    <!-- ====================================================== -->
-    <!-- OPEN GRAPH -->
-    <!-- ====================================================== -->
-
-    <meta
-      property="og:type"
-      content="website"
-    />
-
-    <meta
-      property="og:title"
-      content="Achmad Ikwanul Mushthofa | Full-Stack Developer"
-    />
-
-    <meta
-      property="og:description"
-      content="Official portfolio of Achmad Ikwanul Mushthofa, a Full-Stack Developer specializing in React.js, React Native, TypeScript, Node.js, Express.js, PostgreSQL, Prisma, and REST APIs."
-    />
-
-    <meta
-      property="og:url"
-      content="https://www.achmadikwanul.my.id/"
-    />
-
-    <meta
-      property="og:site_name"
-      content="Achmad Ikwanul Mushthofa"
-    />
-
-    <meta
-      property="og:image"
-      content="https://www.achmadikwanul.my.id/og-image.png"
-    />
-
-    <meta
-      property="og:image:alt"
-      content="Achmad Ikwanul Mushthofa — Full-Stack Developer"
-    />
-
-    <meta
-      property="og:locale"
-      content="en_US"
-    />
-
-    <!-- ====================================================== -->
-    <!-- TWITTER / X -->
-    <!-- ====================================================== -->
-
-    <meta
-      name="twitter:card"
-      content="summary_large_image"
-    />
-
-    <meta
-      name="twitter:title"
-      content="Achmad Ikwanul Mushthofa | Full-Stack Developer"
-    />
-
-    <meta
-      name="twitter:description"
-      content="Portfolio of Achmad Ikwanul Mushthofa, Full-Stack Developer and Information Systems student."
-    />
-
-    <meta
-      name="twitter:image"
-      content="https://www.achmadikwanul.my.id/og-image.png"
-    />
-
-    <!-- ====================================================== -->
-    <!-- PERFORMANCE -->
-    <!-- ====================================================== -->
-
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
+      #boot-loader.boot-loader--hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot-loader .bl-title {
+        font-size: clamp(28px, 4vw, 44px);
+        letter-spacing: 0.01em;
+      }
+      #boot-loader .bl-bar {
+        width: 160px;
+        height: 1px;
+        background: rgba(232, 184, 109, 0.18);
+        overflow: hidden;
+        position: relative;
+      }
+      #boot-loader .bl-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        background: linear-gradient(90deg, transparent, #e8b86d, transparent);
+        animation: bl-slide 1.4s ease-in-out infinite;
+      }
+      @keyframes bl-slide {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(250%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-loader .bl-bar::after {
+          animation: none;
+          width: 100%;
+        }
+      }
+    </style>
   </head>
 
   <body>
-    <noscript>
-      This portfolio requires JavaScript to display the application.
-    </noscript>
+    <div id="boot-loader" aria-hidden="true">
+      <div class="bl-title">Achmad Ikwanul Mushthofa</div>
+      <div class="bl-bar"></div>
+    </div>
 
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
 
-    <script
-      type="module"
-      src="/src/main.tsx"
-    ></script>
+    <!--content-snapshot-->
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

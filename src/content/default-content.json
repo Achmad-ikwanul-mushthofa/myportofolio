@@ -1,0 +1,179 @@
+{
+  "profile": {
+    "name": "Achmad Ikwanul Mushthofa",
+    "alternateNames": [
+      "Achmad Ikwanul",
+      "Achmad Mushthofa",
+      "Achmad Ikhwanul Mushthofa",
+      "Ahmad Ikwanul Mushthofa",
+      "Achmad Ikwanul Musthofa",
+      "Achmad Ikwanul Mustofa"
+    ],
+    "role": { "en": "Full-Stack Developer", "id": "Full-Stack Developer" },
+    "headline": { "en": "Building Digital Experiences", "id": "Membangun Pengalaman Digital" },
+    "summary": {
+      "en": "Information Systems student and developer focused on building modern web and mobile applications with clean architecture and practical solutions.",
+      "id": "Mahasiswa Sistem Informasi dan developer yang berfokus membangun aplikasi web dan mobile modern dengan arsitektur yang rapi dan solusi yang praktis."
+    },
+    "bio": {
+      "en": "I am an Information Systems student and developer who enjoys turning ideas into practical digital products. My current focus is modern web and mobile development with clean, maintainable architecture.",
+      "id": "Saya adalah mahasiswa Sistem Informasi dan developer yang senang mengubah ide menjadi produk digital yang praktis. Saat ini saya berfokus pada pengembangan web dan mobile modern dengan arsitektur yang bersih dan mudah dikembangkan."
+    },
+    "education": {
+      "en": "Information Systems · Universitas Terbuka",
+      "id": "Sistem Informasi · Universitas Terbuka"
+    },
+    "highlights": {
+      "en": [
+        "Responsive web applications",
+        "Mobile application development",
+        "REST API & database integration",
+        "Clean and maintainable code"
+      ],
+      "id": [
+        "Aplikasi web responsif",
+        "Pengembangan aplikasi mobile",
+        "REST API & integrasi database",
+        "Kode yang bersih dan mudah dikembangkan"
+      ]
+    },
+    "location": "Jakarta, Indonesia",
+    "email": "achmadihwan0404@gmail.com",
+    "whatsapp": "6281236168804",
+    "github": "https://github.com/Achmad-ikwanul-mushthofa",
+    "linkedin": "https://www.linkedin.com/in/achmadikwanulmushthofa/",
+    "instagram": "",
+    "cvUrl": "/CV_Achmad-Ikwanul-Mushthofa_Fullstack-Developer.pdf",
+    "photoUrl": "/images/achmad-ikwanul-mushthofa.webp",
+    "photoAltUrl": "/images/achmad-ikwanul-mushthofa-2.webp",
+    "available": true
+  },
+  "skills": [
+    { "id": "skill-react", "name": "React JS", "icon": "react", "category": "frontend" },
+    { "id": "skill-typescript", "name": "TypeScript", "icon": "typescript", "category": "frontend" },
+    { "id": "skill-javascript", "name": "JavaScript", "icon": "javascript", "category": "frontend" },
+    { "id": "skill-tailwind", "name": "Tailwind CSS", "icon": "tailwind", "category": "frontend" },
+    { "id": "skill-react-native", "name": "React Native", "icon": "reactnative", "category": "mobile" },
+    { "id": "skill-node", "name": "Node.js", "icon": "nodejs", "category": "backend" },
+    { "id": "skill-express", "name": "Express.js", "icon": "express", "category": "backend" },
+    { "id": "skill-rest-api", "name": "REST API", "icon": "api", "category": "backend" },
+    { "id": "skill-postgresql", "name": "PostgreSQL", "icon": "postgresql", "category": "database" },
+    { "id": "skill-mysql", "name": "MySQL", "icon": "mysql", "category": "database" },
+    { "id": "skill-prisma", "name": "Prisma", "icon": "prisma", "category": "database" },
+    { "id": "skill-git", "name": "Git & GitHub", "icon": "github", "category": "tools" }
+  ],
+  "projects": [
+    {
+      "id": "project-restoinapp",
+      "slug": "restoinapp",
+      "title": { "en": "RestoinApp", "id": "RestoinApp" },
+      "category": { "en": "Restaurant Ordering System", "id": "Sistem Pemesanan Restoran" },
+      "description": {
+        "en": "QR-based restaurant ordering platform with table sessions, menu, ordering, payment flow and admin monitoring.",
+        "id": "Platform pemesanan restoran berbasis QR dengan sesi meja, menu, pemesanan, alur pembayaran, dan monitoring admin."
+      },
+      "image": "/projects/restoinapp.webp",
+      "tech": ["React", "React Native", "Node.js", "Express.js", "PostgreSQL", "Prisma", "Midtrans"],
+      "liveUrl": "",
+      "githubUrl": "https://github.com/Achmad-ikwanul-mushthofa/customer-resto",
+      "year": "",
+      "featured": true
+    },
+    {
+      "id": "project-watchlist",
+      "slug": "watchlist",
+      "title": { "en": "Watchlist", "id": "Aplikasi Watchlist Pribadi" },
+      "category": { "en": "Personal Movie & Series Tracker", "id": "Pengelola Film, Series & Anime" },
+      "description": {
+        "en": "A personal watchlist application for managing movies, series, and anime. Includes search functionality, show management, detailed views, and episode tracking with local storage.",
+        "id": "Aplikasi untuk mengelola daftar tontonan film, series, dan anime. Dilengkapi fitur pencarian, penambahan dan pengelolaan tontonan, halaman detail, serta pencatatan episode menggunakan local storage."
+      },
+      "image": "/projects/watchlist.webp",
+      "tech": ["React", "TypeScript", "Tailwind CSS", "React Router", "LocalStorage"],
+      "liveUrl": "",
+      "githubUrl": "https://github.com/Achmad-ikwanul-mushthofa/project2-dw",
+      "year": "",
+      "featured": false
+    },
+    {
+      "id": "project-portfolio",
+      "slug": "portfolio-3d",
+      "title": { "en": "Interactive 3D Portfolio", "id": "Portofolio Interaktif 3D" },
+      "category": { "en": "Personal Portfolio Website", "id": "Website Portofolio Pribadi" },
+      "description": {
+        "en": "This website: an explorable 3D bedroom where projects live in the wardrobe and certificates hang in the wall album. Content is managed through a Supabase-powered admin panel, and every page is prerendered for SEO.",
+        "id": "Website ini: kamar 3D yang bisa dijelajahi, dengan proyek tersimpan di lemari dan sertifikat di album dinding. Konten dikelola lewat panel admin berbasis Supabase, dan setiap halaman di-prerender untuk SEO."
+      },
+      "image": "/projects/portfolio.webp",
+      "tech": ["React", "TypeScript", "Three.js", "React Three Fiber", "Tailwind CSS", "Supabase"],
+      "liveUrl": "https://www.achmadikwanul.my.id/",
+      "githubUrl": "",
+      "year": "2026",
+      "featured": true
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert-dumbways",
+      "slug": "dumbways-fullstack-developer",
+      "title": { "en": "Fullstack Developer Bootcamp", "id": "Bootcamp Fullstack Developer" },
+      "issuer": "DumbWays.id",
+      "year": "2026",
+      "image": "/certificates/dumbways-fullstack.webp",
+      "credentialUrl": "https://dumbways.id/certificate?u=6a64de86facdd90037743a3c",
+      "credentialId": ""
+    },
+    {
+      "id": "cert-freecodecamp",
+      "slug": "freecodecamp-responsive-web-design",
+      "title": { "en": "Responsive Web Design", "id": "Responsive Web Design" },
+      "issuer": "freeCodeCamp",
+      "year": "2026",
+      "image": "/certificates/freecodecamp-responsive-web-design.webp",
+      "credentialUrl": "https://www.freecodecamp.org/certification/achmad-ikwanul-mushthofa/responsive-web-design-v9",
+      "credentialId": ""
+    },
+    {
+      "id": "cert-dicoding",
+      "slug": "dicoding-dasar-pemrograman-web",
+      "title": { "en": "Basic Web Programming", "id": "Belajar Dasar Pemrograman Web" },
+      "issuer": "Dicoding",
+      "year": "2026",
+      "image": "/certificates/dicoding-dasar-pemrograman-web.webp",
+      "credentialUrl": "https://www.dicoding.com/certificates/RVZK0O59QZD5",
+      "credentialId": "RVZK0O59QZD5"
+    },
+    {
+      "id": "cert-dta-web",
+      "slug": "dta-assistant-web-developer",
+      "title": { "en": "Assistant Web Developer", "id": "Assistant Web Developer" },
+      "issuer": "Digital Talent Academy",
+      "year": "2026",
+      "image": "/certificates/dta-assistant-web-developer.webp",
+      "credentialUrl": "https://drive.google.com/file/d/1pMeZ6xGkVy1y5qNLVwGwF-4phqX7WmM5/view?usp=sharing",
+      "credentialId": ""
+    },
+    {
+      "id": "cert-dts-konsep",
+      "slug": "dts-konsep-pemrograman",
+      "title": { "en": "Programming Concepts", "id": "Konsep Pemrograman" },
+      "issuer": "Digital Talent Scholarship",
+      "year": "2026",
+      "image": "/certificates/dts-konsep-pemrograman.webp",
+      "credentialUrl": "https://drive.google.com/file/d/1RY-VI9lxJtGB1OUm04GO6c4Tttg1Ndny/view?usp=sharing",
+      "credentialId": ""
+    },
+    {
+      "id": "cert-dts-datascience",
+      "slug": "dts-aplikasi-data-science",
+      "title": { "en": "Data Science Applications", "id": "Aplikasi Data Science" },
+      "issuer": "Digital Talent Scholarship",
+      "year": "2026",
+      "image": "/certificates/dts-aplikasi-data-science.webp",
+      "credentialUrl": "https://drive.google.com/file/d/1APif2ZkBnCikKFyAPsWngwEIYLENAGaL/view?usp=sharing",
+      "credentialId": ""
+    }
+  ],
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "source": "default"
+}

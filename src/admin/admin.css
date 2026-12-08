@@ -1,0 +1,53 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../ui/icons.tsx";
+
+@theme {
+  --color-ink: #06080d;
+  --color-ink-2: #0d121b;
+  --color-ink-3: #151b27;
+  --color-cream: #ece4d4;
+  --color-cream-dim: #a8a194;
+  --color-gold: #e8b86d;
+  --color-gold-deep: #b98a3e;
+  --color-line: rgb(236 228 212 / 0.12);
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.app-toast {
+  background: #0f141e !important;
+  color: var(--color-cream) !important;
+  border: 1px solid var(--color-line);
+  border-radius: 14px !important;
+  font-size: 14px;
+}

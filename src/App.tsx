@@ -1,83 +1,97 @@
-import { useEffect, useState } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "react-hot-toast";
 
-import { Navbar } from "./components/Navbar";
-import { Hero } from "./sections/Hero";
-import { About } from "./sections/About";
-import { Skills } from "./sections/Skills";
-import { Projects } from "./sections/Projects";
-import { Certificates } from "./sections/Certificates";
-import { Contact } from "./sections/Contact";
+import type { Lang, SiteContent } from "./content/types";
+import { ContentProvider, useContent } from "./content/ContentProvider";
+import { LanguageProvider, useLang } from "./i18n/LanguageProvider";
+import { useRoom } from "./store/useRoom";
+import { hasWebGL } from "./lib/env";
+import { ErrorBoundary } from "./lib/ErrorBoundary";
+import Overlay from "./ui/Overlay";
+import ClassicView from "./ui/ClassicView";
 
-import type { Language } from "./data/translations";
+// three.js + the whole room are code-split: the text content and loading screen paint first.
+const RoomExperience = lazy(() => import("./room/RoomExperience"));
 
-export default function App() {
-  const [language, setLanguage] = useState<Language>("en");
+export default function App({ initialContent, initialLang }: { initialContent: SiteContent; initialLang: Lang }) {
+  return (
+    <LanguageProvider initialLang={initialLang}>
+      <ContentProvider initial={initialContent}>
+        <Shell />
+        <Toaster
+          position="bottom-center"
+          toastOptions={{
+            duration: 3200,
+            className: "app-toast",
+          }}
+        />
+      </ContentProvider>
+    </LanguageProvider>
+  );
+}
 
+function Shell() {
+  const content = useContent();
+  const { lang, t, toggleLang } = useLang();
+  const classic = useRoom((s) => s.classic);
+  const setClassic = useRoom((s) => s.setClassic);
+  const webgl = typeof window !== "undefined" && hasWebGL();
+
+  // Remove the static boot loader from index.html once React has painted its own UI.
   useEffect(() => {
-    AOS.init({
-      duration: 900,
-      easing: "ease-out-cubic",
-      once: false,
-      mirror: true,
-      offset: 90,
-    });
-
-    AOS.refresh();
-
-    // Setiap browser di-refresh, kembali ke Hero
-    window.history.scrollRestoration = "manual";
-
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant",
-    });
-
-    const handleBeforeUnload = () => {
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: "instant",
-      });
-    };
-
-    window.addEventListener("beforeunload", handleBeforeUnload);
-
-    return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
-    };
+    const el = document.getElementById("boot-loader");
+    if (!el) return;
+    el.classList.add("boot-loader--hide");
+    const timer = window.setTimeout(() => el.remove(), 700);
+    return () => window.clearTimeout(timer);
   }, []);
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <Toaster
-        position="bottom-right"
-        toastOptions={{
-          duration: 3000,
-          style: {
-            background: "rgba(2, 6, 23, 0.9)",
-            color: "#fff",
-            border: "1px solid rgba(59, 130, 246, 0.3)",
-            borderRadius: "16px",
-            boxShadow: "0 20px 60px rgba(37, 99, 235, 0.2)",
-            backdropFilter: "blur(16px)",
-          },
-        }}
+  // No WebGL → the text version is the experience.
+  useEffect(() => {
+    if (!webgl) setClassic(true);
+  }, [webgl, setClassic]);
+
+  if (classic || !webgl) {
+    return (
+      <ClassicView
+        content={content}
+        lang={lang}
+        variant="page"
+        onToggleLang={toggleLang}
+        onEnterRoom={webgl ? () => setClassic(false) : undefined}
       />
+    );
+  }
 
-      <Navbar language={language} setLanguage={setLanguage} />
+  return (
+    <>
+      <a
+        href="#text-version"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          setClassic(true);
+        }}
+      >
+        {t.meta.skipToText}
+      </a>
 
-      <main>
-        <Hero language={language} />
-        <About language={language} />
-        <Skills language={language} />
-        <Projects language={language} />
-        <Certificates language={language} />
-        <Contact language={language} />
-      </main>
-    </div>
+      <ErrorBoundary
+        fallback={null}
+        onError={() => {
+          // WebGL context failures etc. → fall back to the text version.
+          setClassic(true);
+        }}
+      >
+        <Suspense fallback={null}>
+          <RoomExperience />
+        </Suspense>
+      </ErrorBoundary>
+
+      <Overlay />
+
+      {/* Full content as accessible text for screen readers and search engines (visually hidden). */}
+      <ClassicView content={content} lang={lang} variant="hidden" />
+    </>
   );
 }
