@@ -98,8 +98,8 @@ export function ProfileTab({ api }: { api: AdminApi }) {
       </Card>
 
       <Card title="Foto & CV">
-        <UploadField api={api} label="Foto profil" value={p.photo_url} onChange={(v) => set("photo_url", v)} folder="profile" help="Tampil di monitor, foto di meja, dan halaman teks. Rasio 4:5 paling bagus." />
-        <UploadField api={api} label="Foto alternatif" value={p.photo_alt_url} onChange={(v) => set("photo_alt_url", v)} folder="profile" />
+        <UploadField api={api} label="Foto profil" value={p.photo_url} onChange={(v) => set("photo_url", v)} folder="profile" help="Tampil di bingkai foto di meja kerja, aplikasi Tentang di monitor, dan versi teks. Rasio 4:5 paling bagus." />
+        <UploadField api={api} label="Foto alternatif" value={p.photo_alt_url} onChange={(v) => set("photo_alt_url", v)} folder="profile" help="Tampil di bingkai foto emas di meja samping kasur (3D) dan di bagian Tentang pada versi teks. Kosongkan jika tidak dipakai." />
         <UploadField api={api} label="CV (PDF)" value={p.cv_url} onChange={(v) => set("cv_url", v)} folder="cv" kind="file" help="Tombol “Unduh CV” mengarah ke file ini." />
       </Card>
     </form>

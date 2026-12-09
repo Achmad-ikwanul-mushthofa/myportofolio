@@ -11,10 +11,11 @@ import { useContent } from "../../content/ContentProvider";
 import { useRoom } from "../../store/useRoom";
 import { CHAIR, DESK, DESK_ITEMS } from "../layout";
 import { palette } from "../palette";
-import { canvasTexture, FONT_SANS, textureAspect, useImageTexture } from "../textures";
+import { canvasTexture, FONT_SANS } from "../textures";
 import { mat } from "../materials";
 import { Interactive } from "../Interactive";
 import { Plant } from "./parts/Plant";
+import { PhotoFrame } from "./parts/PhotoFrame";
 
 type V3 = [number, number, number];
 const TOP = DESK.topY;
@@ -176,32 +177,10 @@ function Mug() {
   );
 }
 
-function PhotoFrame() {
+function DeskPhoto() {
   const { profile } = useContent();
-  const tex = useImageTexture(profile.photoUrl);
   const [px, , pz] = DESK_ITEMS.photoFrame;
-  const aspect = textureAspect(tex, 0.666);
-  const ph = 0.15;
-  const pw = Math.min(0.11, ph * aspect);
-  return (
-    <Interactive id="photo" onActivate={() => useRoom.getState().openMonitor("about")}>
-      <group position={[px, TOP, pz]} rotation={[0, 0.3, 0]}>
-        <group position={[0, 0.098, 0]} rotation-x={-0.12}>
-          <RoundedBox args={[0.14, 0.19, 0.014]} radius={0.004} smoothness={2} material={mat.walnut()} castShadow />
-          <mesh position={[0, 0, 0.0075]} material={mat.paper()}>
-            <planeGeometry args={[0.122, 0.172]} />
-          </mesh>
-          <mesh position={[0, 0, 0.008]}>
-            <planeGeometry args={[pw, ph]} />
-            {tex ? <meshStandardMaterial key="map" map={tex} roughness={0.6} /> : <meshStandardMaterial key="plain" color="#b9b1a3" />}
-          </mesh>
-        </group>
-        <mesh position={[0, 0.07, -0.04]} rotation-x={0.35} material={mat.walnut()}>
-          <boxGeometry args={[0.03, 0.14, 0.008]} />
-        </mesh>
-      </group>
-    </Interactive>
-  );
+  return <PhotoFrame id="photo" url={profile.photoUrl} position={[px, TOP, pz]} rotationY={0.3} />;
 }
 
 function phoneTexture() {
@@ -370,7 +349,7 @@ export function DeskSetup() {
       <group position={[DESK_ITEMS.plant[0], TOP, DESK_ITEMS.plant[2]]}>
         <Plant kind="succulent" seed={5} scale={1.25} potMaterial="cream" sway={false} />
       </group>
-      <PhotoFrame />
+      <DeskPhoto />
       <Phone />
       <DeskLamp />
       <Chair />

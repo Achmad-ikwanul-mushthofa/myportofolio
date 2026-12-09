@@ -36,6 +36,7 @@ export type BaseInteractable =
   | "bedsideLamp"
   | "window"
   | "photo"
+  | "photo2"
   | "door"
   | "clock";
 

@@ -66,6 +66,7 @@ function structuredData(content: SiteContent, lang: Lang, siteUrl: string) {
   const education = loc(p.education, "en");
   const school = education.includes("·") ? education.split("·").pop()!.trim() : education;
   const sameAs = [p.github, p.linkedin, p.instagram].filter(Boolean);
+  const photos = [p.photoUrl, p.photoAltUrl].filter(Boolean).map((u) => absoluteUrl(u, root));
 
   const person: Record<string, unknown> = {
     "@type": "Person",
@@ -75,7 +76,7 @@ function structuredData(content: SiteContent, lang: Lang, siteUrl: string) {
     jobTitle: loc(p.role, lang),
     description: loc(p.summary, lang),
     url: `${root}/`,
-    image: p.photoUrl ? absoluteUrl(p.photoUrl, root) : undefined,
+    image: photos.length > 1 ? photos : photos[0],
     email: p.email ? `mailto:${p.email}` : undefined,
     address: city ? { "@type": "PostalAddress", addressLocality: city, addressCountry: country || undefined } : undefined,
     sameAs: sameAs.length ? sameAs : undefined,
@@ -194,6 +195,7 @@ export function buildSitemap(content: SiteContent, siteUrl: string): string {
   const lastmod = (content.updatedAt || new Date().toISOString()).slice(0, 10);
   const images = [
     content.profile.photoUrl ? { loc: absoluteUrl(content.profile.photoUrl, root), title: content.profile.name } : null,
+    content.profile.photoAltUrl ? { loc: absoluteUrl(content.profile.photoAltUrl, root), title: content.profile.name } : null,
     ...content.projects.filter((p) => p.image).map((p) => ({ loc: absoluteUrl(p.image, root), title: loc(p.title, "en") })),
     ...content.certificates.filter((c) => c.image).map((c) => ({ loc: absoluteUrl(c.image, root), title: loc(c.title, "en") })),
   ].filter((x): x is { loc: string; title: string } => !!x);

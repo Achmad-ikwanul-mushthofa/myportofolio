@@ -153,6 +153,11 @@ Tab **Profil** terdiri dari tiga kartu:
 
 Klik **Simpan profil** setelah selesai.
 
+Di mana foto tampil:
+
+- **Foto profil**: bingkai foto di meja kerja, aplikasi "Tentang saya" di monitor, dan bagian atas versi teks.
+- **Foto alternatif**: bingkai foto emas di meja samping kasur, dan bagian "Tentang saya" di versi teks. Kosongkan jika tidak ingin ditampilkan.
+
 Dua kolom berikut paling penting untuk Google:
 
 - **Variasi ejaan nama (SEO)**: tulis ejaan lain yang mungkin diketik orang, misalnya `Achmad Ikhwanul Musthofa, Ahmad Ikwanul Mustofa`. Dengan begitu nama Anda tetap dikenali walau ejaannya berbeda.

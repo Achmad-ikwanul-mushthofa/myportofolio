@@ -238,7 +238,20 @@ export default function ClassicView({ content, lang, variant, onEnterRoom, onTog
 
         <section id="about" aria-labelledby="about-title" className="border-t border-line">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1fr_1.2fr] md:px-8 md:py-28">
-            <SectionHeading eyebrow={t.about.eyebrow} title={t.sections.about} id="about-title" />
+            <div>
+              <SectionHeading eyebrow={t.about.eyebrow} title={t.sections.about} id="about-title" />
+              {profile.photoAltUrl && (
+                <img
+                  src={assetUrl(profile.photoAltUrl)}
+                  alt={profile.name}
+                  width={640}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="mt-10 aspect-[4/5] w-full max-w-xs rounded-[28px] border border-line object-cover shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]"
+                />
+              )}
+            </div>
             <div>
               <p className="text-[17px] leading-relaxed text-cream/80">{loc(profile.bio, lang)}</p>
               {highlights.length > 0 && (
