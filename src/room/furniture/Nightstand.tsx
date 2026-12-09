@@ -1,4 +1,4 @@
-/** Walnut nightstand with a drawer, two books, the alternate profile photo and a ceramic bedside lamp (clickable on/off). */
+/** Walnut nightstand with a drawer, two books, the photo-album frame and a ceramic bedside lamp (clickable on/off). */
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
@@ -13,7 +13,9 @@ import { Interactive } from "../Interactive";
 import { PhotoFrame } from "./parts/PhotoFrame";
 
 export function Nightstand() {
-  const { profile } = useContent();
+  const { profile, photos } = useContent();
+  // The gold frame shows the album cover (first album photo), or the alternate profile photo while the album is empty.
+  const cover = photos?.[0]?.image || profile.photoAltUrl;
   const [cx, , cz] = NIGHTSTAND.center;
   const [w, , d] = NIGHTSTAND.size;
   const [lx, ly, lz] = NIGHTSTAND.lamp;
@@ -80,9 +82,17 @@ export function Nightstand() {
       <RoundedBox args={[0.17, 0.03, 0.23]} radius={0.004} smoothness={2} position={[cx + 0.08, 0.515, cz + 0.07]} rotation-y={0.15} material={mat.navy()} castShadow />
       <RoundedBox args={[0.15, 0.026, 0.21]} radius={0.004} smoothness={2} position={[cx + 0.09, 0.543, cz + 0.07]} rotation-y={-0.08} material={mat.terracotta()} castShadow />
 
-      {/* alternate profile photo (hidden when the admin leaves it empty) */}
-      {profile.photoAltUrl && (
-        <PhotoFrame id="photo2" url={profile.photoAltUrl} position={[cx - 0.15, 0.5, cz + 0.11]} rotationY={0.35} scale={0.82} frame={mat.brass()} />
+      {/* photo album frame (hidden when there is no photo at all); click opens the album */}
+      {cover && (
+        <PhotoFrame
+          id="photo2"
+          url={cover}
+          position={[cx - 0.15, 0.5, cz + 0.11]}
+          rotationY={0.35}
+          scale={0.82}
+          frame={mat.brass()}
+          onActivate={() => useRoom.getState().openPhotos(0)}
+        />
       )}
 
       {/* bedside lamp */}

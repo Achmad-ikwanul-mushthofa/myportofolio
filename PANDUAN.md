@@ -14,6 +14,7 @@ Semua contoh memakai domain `https://www.achmadikwanul.my.id`. Ganti dengan doma
 | Monitor di meja | "AchmadOS": tentang saya, keahlian, kontak, unduh CV | Profil |
 | Bingkai di dinding | Sertifikat. Bisa dibuka seperti album, dan gambarnya bisa diperbesar | Sertifikat |
 | Lemari | Proyek di dalam kotak. Klik kotak untuk melihat detailnya | Proyek |
+| Bingkai emas di meja samping kasur | Album foto pribadi, tampil layar penuh dan bisa digeser kiri/kanan | Album |
 | Rak buku dengan lampu neon | Keahlian, satu buku untuk satu keahlian | Keahlian |
 | Saklar di dinding | Menyalakan atau mematikan lampu kamar (tombol `L`) | – |
 | Lampu kelap-kelip | Mengganti pola lampu hias (tombol `F`) | – |
@@ -143,6 +144,18 @@ Dinding memuat 9 bingkai. Jika sertifikat lebih dari 9, bingkai terakhir berubah
 
 Rak buku menampilkan 14 keahlian pertama. Semua keahlian tetap tampil di panel keahlian dan di versi teks.
 
+### Mengisi album foto
+
+Album terbuka saat pengunjung mengklik bingkai emas di meja samping kasur. Album juga tampil sebagai bagian "Album foto" di versi teks.
+
+1. Buka tab **Album** dan klik **Tambah foto**.
+2. Klik **Unggah file** dan pilih foto. Foto otomatis dikecilkan ke format WebP.
+3. Isi **Keterangan** jika ingin (boleh dikosongkan), lalu klik **Simpan**.
+
+Foto paling atas menjadi sampul bingkai. Atur urutannya dengan tombol panah. Jika album kosong, bingkai memakai foto alternatif dari tab Profil.
+
+> Jika tab Album menampilkan pesan gagal memuat, tabel album belum dibuat. Buka Supabase → **SQL Editor** → **New query**, tempel seluruh isi file `supabase/album.sql`, lalu klik **Run**. Cukup sekali.
+
 ### Mengubah profil
 
 Tab **Profil** terdiri dari tiga kartu:
@@ -156,7 +169,8 @@ Klik **Simpan profil** setelah selesai.
 Di mana foto tampil:
 
 - **Foto profil**: bingkai foto di meja kerja, aplikasi "Tentang saya" di monitor, dan bagian atas versi teks.
-- **Foto alternatif**: bingkai foto emas di meja samping kasur, dan bagian "Tentang saya" di versi teks. Kosongkan jika tidak ingin ditampilkan.
+- **Foto alternatif**: bagian "Tentang saya" di versi teks. Foto ini juga menjadi sampul bingkai emas di meja samping kasur selama album masih kosong.
+- **Foto album**: diatur di tab **Album** (lihat "Mengisi album foto").
 
 Dua kolom berikut paling penting untuk Google:
 

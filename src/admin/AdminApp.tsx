@@ -1,20 +1,21 @@
 /** Admin panel: login → manage projects, certificates, skills, profile and settings. Indonesian UI. */
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { LuArchive, LuAward, LuExternalLink, LuLayers, LuLogOut, LuSettings, LuUser } from "react-icons/lu";
+import { LuArchive, LuAward, LuExternalLink, LuImages, LuLayers, LuLogOut, LuSettings, LuUser } from "react-icons/lu";
 import type { IconType } from "react-icons";
 import { createDemoApi, createSupabaseApi, type AdminApi } from "./api";
-import { CERTIFICATES, CollectionTab, PROJECTS, SKILLS } from "./Collections";
+import { CERTIFICATES, CollectionTab, PHOTOS, PROJECTS, SKILLS } from "./Collections";
 import { btnGhost, btnPrimary, inputCls } from "./fields";
 import { ProfileTab, SettingsTab } from "./Panels";
 
 type Phase = "loading" | "login" | "recovery" | "denied" | "ready";
-type TabId = "projects" | "certificates" | "skills" | "profile" | "settings";
+type TabId = "projects" | "certificates" | "skills" | "photos" | "profile" | "settings";
 
 const TABS: Array<{ id: TabId; label: string; Icon: IconType }> = [
   { id: "projects", label: "Proyek", Icon: LuArchive },
   { id: "certificates", label: "Sertifikat", Icon: LuAward },
   { id: "skills", label: "Keahlian", Icon: LuLayers },
+  { id: "photos", label: "Album", Icon: LuImages },
   { id: "profile", label: "Profil", Icon: LuUser },
   { id: "settings", label: "Pengaturan", Icon: LuSettings },
 ];
@@ -279,6 +280,7 @@ export default function AdminApp() {
         {tab === "projects" && <CollectionTab key="projects" api={api} config={PROJECTS} />}
         {tab === "certificates" && <CollectionTab key="certificates" api={api} config={CERTIFICATES} />}
         {tab === "skills" && <CollectionTab key="skills" api={api} config={SKILLS} />}
+        {tab === "photos" && <CollectionTab key="photos" api={api} config={PHOTOS} />}
         {tab === "profile" && <ProfileTab api={api} />}
         {tab === "settings" && <SettingsTab api={api} />}
       </main>

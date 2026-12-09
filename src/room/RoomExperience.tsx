@@ -51,6 +51,8 @@ function ReadySignal() {
 
 export default function RoomExperience() {
   const quality = useRoom((s) => s.quality);
+  // The full-screen photo album hides the room: stop rendering it meanwhile (saves battery on phones).
+  const paused = useRoom((s) => s.panel === "photos");
   const forced = useRef<Quality | null>(urlQuality());
 
   useEffect(() => {
@@ -65,6 +67,7 @@ export default function RoomExperience() {
       className="room-canvas"
       style={{ position: "fixed", inset: 0, zIndex: 0 }}
       dpr={DPR[quality]}
+      frameloop={paused ? "never" : "always"}
       shadows={quality === "low" ? false : "percentage"}
       gl={{ antialias: quality === "low", powerPreference: "high-performance", stencil: false }}
       camera={{ position: INTRO_POSE.position, fov: INTRO_POSE.fov, near: 0.05, far: 60 }}

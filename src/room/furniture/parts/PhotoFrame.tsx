@@ -1,6 +1,6 @@
 /**
- * Small standing photo frame with an easel back. Used for the profile photo on the desk and the
- * alternate photo on the nightstand; clicking either opens the "About me" app on the monitor.
+ * Small standing photo frame with an easel back. The profile photo on the desk opens the "About me"
+ * app on the monitor; the gold frame on the nightstand opens the personal photo album.
  */
 import { RoundedBox } from "@react-three/drei";
 import type * as THREE from "three";
@@ -19,16 +19,20 @@ interface PhotoFrameProps {
   scale?: number;
   /** Frame material; walnut by default. */
   frame?: THREE.Material;
+  /** Click action; opens "About me" on the monitor by default. */
+  onActivate?: () => void;
 }
 
-export function PhotoFrame({ id, url, position, rotationY = 0.3, scale = 1, frame }: PhotoFrameProps) {
+const openAbout = () => useRoom.getState().openMonitor("about");
+
+export function PhotoFrame({ id, url, position, rotationY = 0.3, scale = 1, frame, onActivate = openAbout }: PhotoFrameProps) {
   const tex = useImageTexture(url);
   const aspect = textureAspect(tex, 0.666);
   const ph = 0.15;
   const pw = Math.min(0.11, ph * aspect);
   const frameMat = frame ?? mat.walnut();
   return (
-    <Interactive id={id} onActivate={() => useRoom.getState().openMonitor("about")}>
+    <Interactive id={id} onActivate={onActivate}>
       <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
         <group position={[0, 0.098, 0]} rotation-x={-0.12}>
           <RoundedBox args={[0.14, 0.19, 0.014]} radius={0.004} smoothness={2} material={frameMat} castShadow />

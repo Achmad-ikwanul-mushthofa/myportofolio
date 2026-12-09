@@ -6,11 +6,17 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseEnv } from "../content/fetchContent";
 import { defaultContent } from "../content/defaultContent";
-import { STORAGE_BUCKET, type DbCertificateRow, type DbProfileRow, type DbProjectRow, type DbSkillRow } from "../content/db";
+import { STORAGE_BUCKET, type DbCertificateRow, type DbPhotoRow, type DbProfileRow, type DbProjectRow, type DbSkillRow } from "../content/db";
 
-export type Table = "projects" | "certificates" | "skills";
-export type RowOf<T extends Table> = T extends "projects" ? DbProjectRow : T extends "certificates" ? DbCertificateRow : DbSkillRow;
-export type AnyRow = DbProjectRow | DbCertificateRow | DbSkillRow;
+export type Table = "projects" | "certificates" | "skills" | "photos";
+export type RowOf<T extends Table> = T extends "projects"
+  ? DbProjectRow
+  : T extends "certificates"
+    ? DbCertificateRow
+    : T extends "photos"
+      ? DbPhotoRow
+      : DbSkillRow;
+export type AnyRow = DbProjectRow | DbCertificateRow | DbSkillRow | DbPhotoRow;
 
 export interface AdminApi {
   mode: "supabase" | "demo";
@@ -204,6 +210,7 @@ export function createDemoApi(): AdminApi {
       updated_at: now(),
     })),
     skills: c.skills.map((x, i) => ({ id: x.id, name: x.name, icon: x.icon, category: x.category, sort_order: i, published: true, created_at: now(), updated_at: now() })),
+    photos: c.photos.map((x, i) => ({ id: x.id, image_url: x.image, caption_en: x.caption.en, caption_id: x.caption.id, sort_order: i, published: true, created_at: now(), updated_at: now() })),
   };
   const settings = new Map<string, string>();
   const delay = () => new Promise((r) => setTimeout(r, 250));

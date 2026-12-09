@@ -7,12 +7,15 @@
  */
 import { LuArrowRight, LuBadgeCheck, LuBox, LuCheck, LuDownload, LuExternalLink, LuGraduationCap, LuMapPin } from "react-icons/lu";
 import { FaGithub } from "react-icons/fa";
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { assetUrl, loc, locList } from "../content/localize";
-import { SKILL_CATEGORIES, type Lang, type SiteContent } from "../content/types";
+import { SKILL_CATEGORIES, type Lang, type Photo, type SiteContent } from "../content/types";
 import { strings } from "../i18n/strings";
 import { ContactForm } from "./ContactForm";
 import { SkillIcon } from "./icons";
 import { btn, cx, FeaturedBadge, SocialLinks } from "./parts";
+import { PhotoViewer } from "./panels/PhotoViewer";
 
 export interface ClassicViewProps {
   content: SiteContent;
@@ -32,6 +35,33 @@ function SectionHeading({ eyebrow, title, id }: { eyebrow: string; title: string
         {title}
       </h2>
     </div>
+  );
+}
+
+/** Photo album grid; a click opens the same full-screen viewer as the gold frame in the room. */
+function AlbumSection({ photos, lang, name }: { photos: Photo[]; lang: Lang; name: string }) {
+  const t = strings[lang];
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <section id="album" aria-labelledby="album-title" className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <SectionHeading eyebrow={t.photos.eyebrow} title={t.photos.title} id="album-title" />
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+          {photos.map((p, k) => {
+            const caption = loc(p.caption, lang);
+            return (
+              <li key={p.id}>
+                <button type="button" onClick={() => setOpen(k)} className="group block w-full overflow-hidden rounded-2xl border border-line bg-ink-2 text-left">
+                  <img src={assetUrl(p.image)} alt={caption || `${name} — ${k + 1}`} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  {caption && <span className="block truncate px-3 py-2 text-xs text-cream/65">{caption}</span>}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <AnimatePresence>{open !== null && <PhotoViewer key="viewer" photos={photos} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}</AnimatePresence>
+    </section>
   );
 }
 
@@ -413,6 +443,8 @@ export default function ClassicView({ content, lang, variant, onEnterRoom, onTog
             )}
           </div>
         </section>
+
+        {content.photos?.length > 0 && <AlbumSection photos={content.photos} lang={lang} name={profile.name} />}
 
         <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1fr_1.2fr] md:px-8 md:py-28">

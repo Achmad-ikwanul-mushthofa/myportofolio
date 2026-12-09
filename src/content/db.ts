@@ -2,7 +2,7 @@
  * Database row types (Supabase / PostgreSQL, snake_case) and mappers to the app content model.
  * Must stay in sync with supabase/schema.sql.
  */
-import type { Certificate, Profile, Project, Skill, SkillCategory } from "./types";
+import type { Certificate, Photo, Profile, Project, Skill, SkillCategory } from "./types";
 import { SKILL_CATEGORIES } from "./types";
 
 export const STORAGE_BUCKET = "portfolio";
@@ -84,6 +84,17 @@ export interface DbCertificateRow {
   updated_at: string;
 }
 
+export interface DbPhotoRow {
+  id: string;
+  image_url: string;
+  caption_en: string;
+  caption_id: string;
+  sort_order: number;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 const s = (v: unknown): string => (typeof v === "string" ? v : v == null ? "" : String(v));
 const arr = (v: unknown): string[] => (Array.isArray(v) ? v.map(s).filter((x) => x.length > 0) : []);
 
@@ -144,6 +155,10 @@ export function mapCertificateRow(r: DbCertificateRow): Certificate {
     credentialUrl: s(r.credential_url),
     credentialId: s(r.credential_id),
   };
+}
+
+export function mapPhotoRow(r: DbPhotoRow): Photo {
+  return { id: s(r.id), image: s(r.image_url), caption: { en: s(r.caption_en), id: s(r.caption_id) } };
 }
 
 /** URL-safe slug from free text ("Belajar Dasar Web!" → "belajar-dasar-web"). */

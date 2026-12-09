@@ -13,10 +13,11 @@ Production URL: `https://www.achmadikwanul.my.id` (change `VITE_SITE_URL` if the
   - wall gallery → certificate album
   - wardrobe → projects
   - bookshelf → skills
+  - gold photo frame on the nightstand → full-screen personal photo album
   - also: a light switch (`L`), twinkling fairy lights (`F`), a night-city window, subtle sound effects and an English/Indonesian toggle
 - **Text version** of the whole site. Visitors open it with the "Text view" button, and it loads automatically when WebGL is unavailable. Search engines index this version.
 - **No-code CMS** at `/admin/`:
-  - edits projects, certificates, skills and the profile
+  - edits projects, certificates, skills, the photo album and the profile
   - image upload, auto-compressed to WebP
   - ordering with ↑/↓ buttons, a draft/published toggle and a "featured" star
   - one-click SEO refresh
@@ -66,6 +67,7 @@ src/
 scripts/prerender.mjs   writes the prerendered pages after the build
 scripts/generate-assets.mjs
 supabase/schema.sql     tables, Row Level Security, storage bucket, seed data
+supabase/album.sql      adds the photo album table to a database created before the album existed
 vercel.json             build settings, caching and security headers
 .github/workflows/keep-alive.yml
 ```
@@ -87,6 +89,7 @@ vercel.json             build settings, caching and security headers
 
 1. Create a project at <https://supabase.com>.
 2. Open **SQL Editor → New query**, paste the whole of `supabase/schema.sql` and click **Run**. Re-running it is safe: it never overwrites rows you have edited.
+   - A database set up before the photo album existed only needs `supabase/album.sql`, run the same way. Until then the site keeps showing the bundled album photos.
 3. Create the admin account: **Authentication → Users → Add user → Create new user**. Enter an email and password and tick **Auto Confirm User**.
    - The email must be listed in the `admins` table.
    - The schema seeds `achmadihwan0404@gmail.com`; add other emails in **Table Editor → admins**.

@@ -29,6 +29,7 @@ import { useLang } from "../i18n/LanguageProvider";
 import { useRoom, type FocusId } from "../store/useRoom";
 import { btn, cx, fill } from "./parts";
 import { AlbumViewer } from "./panels/AlbumViewer";
+import { RoomPhotoViewer } from "./panels/PhotoViewer";
 import { ContactPanel, ProjectsPanel, SkillsPanel } from "./panels/InfoPanels";
 import { MonitorOS } from "./panels/MonitorOS";
 import { useMediaQuery } from "./panels/SidePanel";
@@ -468,6 +469,7 @@ export default function Overlay() {
         {inRoom && panel === "projects" && <ProjectsPanel key="projects" />}
         {inRoom && panel === "skills" && <SkillsPanel key="skills" />}
         {inRoom && panel === "contact" && <ContactPanel key="contact" />}
+        {inRoom && panel === "photos" && <RoomPhotoViewer key="photos" />}
       </AnimatePresence>
 
       <AnimatePresence>{phase === "loading" && <LoadingScreen />}</AnimatePresence>

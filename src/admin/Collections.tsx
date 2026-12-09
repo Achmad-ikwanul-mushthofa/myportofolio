@@ -1,4 +1,4 @@
-/** Generic list + editor for projects, certificates and skills. */
+/** Generic list + editor for projects, certificates, skills and album photos. */
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import toast from "react-hot-toast";
 import { LuArrowDown, LuArrowUp, LuEye, LuEyeOff, LuPencil, LuPlus, LuStar, LuTrash2, LuX } from "react-icons/lu";
@@ -14,7 +14,7 @@ type FieldDef =
   | { kind: "bilingual"; key: string; label: string; required?: boolean; multiline?: boolean; rows?: number }
   | { kind: "text"; key: string; label: string; required?: boolean; placeholder?: string; help?: string; type?: string }
   | { kind: "list"; key: string; label: string; placeholder?: string; help?: string }
-  | { kind: "image"; key: string; label: string; folder: string; help?: string }
+  | { kind: "image"; key: string; label: string; folder: string; help?: string; required?: boolean }
   | { kind: "select"; key: string; label: string; options: Array<{ value: string; label: string }> }
   | { kind: "icon"; key: string }
   | { kind: "toggle"; key: string; label: string; help?: string }
@@ -117,6 +117,20 @@ export const SKILLS: CollectionConfig<"skills"> = {
   display: (r) => ({ title: r.name, subtitle: CATEGORY_LABEL[r.category] ?? r.category, icon: r.icon }),
 };
 
+export const PHOTOS: CollectionConfig<"photos"> = {
+  table: "photos",
+  title: "Album foto",
+  singular: "foto",
+  intro: "Foto-foto ini terbuka saat pengunjung mengklik bingkai emas di meja samping kasur. Foto paling atas menjadi sampul bingkai; atur urutannya dengan tombol panah.",
+  fields: [
+    { kind: "image", key: "image_url", label: "Foto", folder: "album", required: true, help: "Otomatis dikompres ke WebP. Foto tegak maupun mendatar sama-sama bisa." },
+    { kind: "bilingual", key: "caption", label: "Keterangan (opsional)" },
+    { kind: "toggle", key: "published", label: "Tayang di situs", help: "Matikan untuk menyembunyikan foto tanpa menghapusnya." },
+  ],
+  blank: () => ({ image_url: "", caption_en: "", caption_id: "", published: true }),
+  display: (r) => ({ title: r.caption_id || r.caption_en || "Tanpa keterangan", subtitle: r.caption_id && r.caption_en && r.caption_en !== r.caption_id ? r.caption_en : "", image: r.image_url }),
+};
+
 function FieldView({ def, draft, set, api }: { def: FieldDef; draft: Draft; set: (k: string, v: unknown) => void; api: AdminApi }) {
   const str = (k: string) => (typeof draft[k] === "string" ? (draft[k] as string) : "");
   switch (def.kind) {
@@ -159,7 +173,7 @@ function requiredKeys(fields: FieldDef[]): Array<{ key: string; label: string }>
   return fields.flatMap((f) => {
     if (f.kind === "row") return requiredKeys(f.fields);
     if (f.kind === "bilingual" && f.required) return [{ key: `${f.key}_en`, label: `${f.label} (English)` }];
-    if (f.kind === "text" && f.required) return [{ key: f.key, label: f.label }];
+    if ((f.kind === "text" || f.kind === "image") && f.required) return [{ key: f.key, label: f.label }];
     return [];
   });
 }

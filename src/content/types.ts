@@ -94,11 +94,20 @@ export interface Certificate {
   credentialId: string;
 }
 
+/** A photo in the personal album (opened from the gold frame on the nightstand). */
+export interface Photo {
+  id: string;
+  image: string;
+  /** Optional caption. */
+  caption: Localized;
+}
+
 export interface SiteContent {
   profile: Profile;
   skills: Skill[];
   projects: Project[];
   certificates: Certificate[];
+  photos: Photo[];
   /** ISO timestamp of the newest change. */
   updatedAt: string;
   /** Where this content came from. */

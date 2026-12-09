@@ -16,7 +16,7 @@ export type Phase = "loading" | "intro" | "entering" | "room";
 export type FocusId = "overview" | "monitor" | "album" | "wardrobe" | "bookshelf" | "desk" | "window";
 
 /** HTML panels rendered by the overlay. */
-export type PanelId = "os" | "album" | "projects" | "skills" | "contact";
+export type PanelId = "os" | "album" | "projects" | "skills" | "contact" | "photos";
 
 /** Apps inside the monitor's "AchmadOS" panel. */
 export type OsApp = "about" | "skills" | "contact";
@@ -95,6 +95,8 @@ export interface RoomState {
   wardrobeOpen: boolean;
   selectedProjectId: string | null;
   certIndex: number;
+  /** Current photo in the personal album viewer (panel "photos"). */
+  photoIndex: number;
   hovered: InteractableId | null;
 
   // ── preferences ───────────────────────────────────────
@@ -116,6 +118,8 @@ export interface RoomState {
   focusOn: (focus: FocusId) => void;
   openMonitor: (app?: OsApp) => void;
   openAlbum: (certIndex?: number) => void;
+  /** Open the personal photo album on top of the room (the camera does not move). */
+  openPhotos: (photoIndex?: number) => void;
   openWardrobe: (projectId?: string | null) => void;
   openSkills: () => void;
   openContact: () => void;
@@ -126,6 +130,7 @@ export interface RoomState {
   setOsApp: (app: OsApp) => void;
   selectProject: (projectId: string | null) => void;
   setCertIndex: (index: number) => void;
+  setPhotoIndex: (index: number) => void;
 
   toggleLights: () => void;
   setLights: (on: boolean) => void;
@@ -201,6 +206,7 @@ export const useRoom = create<RoomState>()((set, get) => ({
   wardrobeOpen: false,
   selectedProjectId: null,
   certIndex: 0,
+  photoIndex: 0,
   hovered: null,
 
   quality: isBrowser ? detectQuality() : "medium",
@@ -264,6 +270,12 @@ export const useRoom = create<RoomState>()((set, get) => ({
     get().focusOn("album");
   },
 
+  openPhotos: (photoIndex = 0) => {
+    if (get().phase !== "room") return;
+    set({ panel: "photos", photoIndex: Math.max(0, photoIndex), hovered: null });
+    playSound("whoosh");
+  },
+
   openWardrobe: (projectId) => {
     get().focusOn("wardrobe");
     if (projectId !== undefined) set({ selectedProjectId: projectId });
@@ -308,6 +320,12 @@ export const useRoom = create<RoomState>()((set, get) => ({
   setCertIndex: (certIndex) => {
     if (get().certIndex === certIndex) return;
     set({ certIndex });
+    playSound("page");
+  },
+
+  setPhotoIndex: (photoIndex) => {
+    if (get().photoIndex === photoIndex) return;
+    set({ photoIndex });
     playSound("page");
   },
 

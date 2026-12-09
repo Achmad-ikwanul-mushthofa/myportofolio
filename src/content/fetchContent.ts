@@ -6,10 +6,12 @@
 import type { SiteContent } from "./types";
 import {
   mapCertificateRow,
+  mapPhotoRow,
   mapProfileRow,
   mapProjectRow,
   mapSkillRow,
   type DbCertificateRow,
+  type DbPhotoRow,
   type DbProfileRow,
   type DbProjectRow,
   type DbSkillRow,
@@ -62,11 +64,13 @@ export async function fetchLiveContent({ fallback, env, signal }: FetchContentOp
   const cfg = env === undefined ? getSupabaseEnv() : env;
   if (!cfg) throw new Error("Supabase is not configured");
 
-  const [profiles, skills, projects, certificates] = await Promise.all([
+  const [profiles, skills, projects, certificates, photos] = await Promise.all([
     getRows<DbProfileRow>(cfg, "profile?select=*&id=eq.1", signal),
     getRows<DbSkillRow>(cfg, `skills?select=*&published=eq.true&${ORDER}`, signal),
     getRows<DbProjectRow>(cfg, `projects?select=*&published=eq.true&${ORDER}`, signal),
     getRows<DbCertificateRow>(cfg, `certificates?select=*&published=eq.true&${ORDER}`, signal),
+    // The album table was added later (supabase/album.sql): if it does not exist yet, keep the fallback photos.
+    getRows<DbPhotoRow>(cfg, `photos?select=*&published=eq.true&${ORDER}`, signal).catch(() => null),
   ]);
 
   const stamps = [
@@ -74,6 +78,7 @@ export async function fetchLiveContent({ fallback, env, signal }: FetchContentOp
     ...skills.map((r) => r.updated_at),
     ...projects.map((r) => r.updated_at),
     ...certificates.map((r) => r.updated_at),
+    ...(photos ?? []).map((r) => r.updated_at),
   ]
     .filter(Boolean)
     .map((t) => Date.parse(t))
@@ -84,6 +89,7 @@ export async function fetchLiveContent({ fallback, env, signal }: FetchContentOp
     skills: skills.map(mapSkillRow),
     projects: projects.map(mapProjectRow),
     certificates: certificates.map(mapCertificateRow),
+    photos: photos ? photos.map(mapPhotoRow) : fallback.photos,
     updatedAt: stamps.length ? new Date(Math.max(...stamps)).toISOString() : fallback.updatedAt,
     source: "live",
   };
